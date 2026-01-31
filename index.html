@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾宾浩斯记忆卡片</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="基于艾宾浩斯遗忘曲线的智能记忆卡片系统，科学安排复习计划，提高记忆效率">
+    <meta name="keywords" content="艾宾浩斯,记忆卡片,遗忘曲线,学习,复习">
+    <meta name="author" content="Flashcard System">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="艾宾浩斯记忆卡片">
+    <meta property="og:description" content="基于艾宾浩斯遗忘曲线的智能记忆卡片系统">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIHZpZXdCb3g9IjAgMCAxMjAwIDYzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2dyYWRpZW50MF9saW5lYXJfMF8xKSIvPgo8dGV4dCB4PSI2MDAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSI+5paH5pys5b2T5LiN5Lit77yM6aOe6KGM55qE5r2u5r2t5Y2BPC90ZXh0Pgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzBfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMTIwMCIgeTI9IjYzMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjY3ZWVhIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2NGJhMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPg==">
+    
+    <!-- PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="记忆卡片">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8wXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM2Ny40IDQ4IDQ0IDcxLjQgNDQgMTAwQzQ0IDEyOC42IDY3LjQgMTUyIDk2IDE1MkMxMjQuNiAxNTIgMTQ4IDEyOC42IDE0OCAxMDBDMTQ4IDcxLjQgMTI0LjYgNDggOTYgNDhaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNODggNzJIMTA0Vjg4SDg4VjcyWiIgZmlsbD0iIzY2N2VlYSIvPgo8cGF0aCBkPSJNODggOTZIMTA0VjExMkg4OFY5NloiIGZpbGw9IiM2NjdlZWEiLz4+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MF9saW5lYXJfMF8xIiB4MT0iMCIgeTE9IjAiIHgyPSIxOTIiIHkyPSIxOTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzY2N2VlYSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NjRiYTIiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>艾宾浩斯记忆卡片</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">今日待复习:</span>
+                    <span id="todayCount" class="value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">总计卡片:</span>
+                    <span id="totalCount" class="value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">已掌握:</span>
+                    <span id="masteredCount" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="review">复习</button>
+                <button class="tab-btn" data-tab="add">添加卡片</button>
+                <button class="tab-btn" data-tab="manage">管理</button>
+                <button class="tab-btn" data-tab="stats">统计</button>
+            </div>
+
+            <!-- 复习界面 -->
+            <div id="review" class="tab-content active">
+                <div id="cardContainer" class="card-container">
+                    <div class="welcome-message">
+                        <h2>欢迎使用艾宾浩斯记忆卡片</h2>
+                        <p>点击"添加卡片"开始创建您的第一张记忆卡片</p>
+                    </div>
+                </div>
+                <div class="review-controls">
+                    <button id="showAnswer" class="btn btn-primary" style="display: none;">显示答案</button>
+                    <div id="difficultyButtons" class="difficulty-buttons" style="display: none;">
+                        <button class="btn btn-difficulty btn-easy" data-difficulty="1">简单</button>
+                        <button class="btn btn-difficulty btn-normal" data-difficulty="2">正常</button>
+                        <button class="btn btn-difficulty btn-hard" data-difficulty="3">困难</button>
+                        <button class="btn btn-difficulty btn-forgot" data-difficulty="4">忘记</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 添加卡片界面 -->
+            <div id="add" class="tab-content">
+                <div class="form-container">
+                    <h2>添加新卡片</h2>
+                    <form id="addCardForm">
+                        <div class="form-group">
+                            <label for="frontInput">正面内容</label>
+                            <textarea id="frontInput" placeholder="输入问题或提示内容..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="backInput">背面内容</label>
+                            <textarea id="backInput" placeholder="输入答案或详细内容..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="categoryInput">分类标签</label>
+                            <input type="text" id="categoryInput" placeholder="例如：英语、数学、历史...">
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加卡片</button>
+                    </form>
+                    <div class="batch-import">
+                        <h3>批量导入</h3>
+                        <textarea id="batchInput" placeholder="批量导入格式：每行一张卡片，用 | 分隔正面和背面内容&#10;例如：问题1|答案1&#10;问题2|答案2"></textarea>
+                        <button id="batchImport" class="btn btn-secondary">批量导入</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 管理界面 -->
+            <div id="manage" class="tab-content">
+                <div class="manage-container">
+                    <div class="search-filter">
+                        <input type="text" id="searchInput" placeholder="搜索卡片...">
+                        <select id="categoryFilter">
+                            <option value="">所有分类</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="">所有状态</option>
+                            <option value="new">新建</option>
+                            <option value="learning">学习中</option>
+                            <option value="review">复习中</option>
+                            <option value="mastered">已掌握</option>
+                        </select>
+                    </div>
+                    <div id="cardsList" class="cards-list">
+                        <!-- 卡片列表将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计界面 -->
+            <div id="stats" class="tab-content">
+                <div class="stats-container">
+                    <h2>学习统计</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>总体统计</h3>
+                            <div class="stat-item">
+                                <span>总卡片数:</span>
+                                <span id="statTotal">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>新建卡片:</span>
+                                <span id="statNew">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>学习中:</span>
+                                <span id="statLearning">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>已掌握:</span>
+                                <span id="statMastered">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>今日统计</h3>
+                            <div class="stat-item">
+                                <span>待复习:</span>
+                                <span id="statTodayReview">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>已完成:</span>
+                                <span id="statTodayCompleted">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>新增卡片:</span>
+                                <span id="statTodayNew">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>学习记录</h3>
+                            <div id="reviewHistory" class="review-history">
+                                <!-- 复习历史将在这里显示 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
